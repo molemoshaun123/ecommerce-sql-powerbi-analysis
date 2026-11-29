@@ -10,6 +10,9 @@ This repository documents the entire analytics lifecycle: **SQL syntax foundatio
 > 🐍 **Looking for all Day 4 Python (pandas) scripts and terminal execution outputs?**  
 > Browse the complete walkthrough: **[`PYTHON_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/PYTHON_EXAMPLES.md)**
 
+> 📊 **Looking for the Day 5 Power BI Data Model and DAX formulas?**  
+> Browse the complete modeling guide: **[`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md)**
+
 ---
 
 ## 📈 Roadmap & Milestone Progress
@@ -20,8 +23,8 @@ This repository documents the entire analytics lifecycle: **SQL syntax foundatio
 | **Day 2** | **Database Design & Data Loading** | ✅ **Completed** | PostgreSQL 18 database setup, relational schema, `psql \copy` bulk ingestion, 311,532 rows verified |
 | **Day 3** | **Exploratory SQL & Window Functions** | ✅ **Completed** | Business analysis queries (`LAG()`, CTEs, window functions) & Power BI views (`vw_monthly_sales`, `vw_state_performance`) |
 | **Day 4** | **Python (pandas) Data Cleaning & Stats** | ✅ **Completed** | 4 modular Python scripts (step1–step4), datetime cleaning, multi-table pandas merges, and clean CSV exports (`clean_state_summary.csv`, `clean_top_products.csv`) — see [`PYTHON_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/PYTHON_EXAMPLES.md) |
-| **Day 5** | **Power BI Data Modeling & DAX** | 🔄 **Next Stage** | Dimensional Star Schema modeling, core DAX business measures |
-| **Day 6** | **Power BI Dashboard Design** | ⚪ *Planned* | Single-page Executive Sales & Logistics Dashboard |
+| **Day 5** | **Power BI Data Modeling & DAX** | ✅ **Completed** | Exported `clean_monthly_sales.csv`, imported 3 clean tables into Power BI Desktop (`olist_executive_dashboard.pbix`), verified Date typing, and built 4 core DAX KPI measures — see [`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md) |
+| **Day 6** | **Power BI Dashboard Design** | 🔄 **Next Stage** | Single-page Executive Sales & Logistics Dashboard |
 | **Day 7** | **Executive Presentation & CV Polish** | ⚪ *Planned* | Commercial findings, actionable business storytelling, CV impact metrics |
 
 ---
@@ -89,6 +92,32 @@ All Python scripts, transformed datasets, and terminal outputs are documented in
 
 ---
 
+## 📈 Day 5: Power BI Data Modeling & DAX Summary
+
+All data model configurations, measures, and visual verifications are fully detailed in [`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md).
+
+### 1. Python to Power BI Pipeline
+The outputs prepared in Python directly feed into **Power BI Desktop** ([`powerbi/olist_executive_dashboard.pbix`](file:///c:/Users/Test/Desktop/sql/powerbi/olist_executive_dashboard.pbix)):
+- **`clean_monthly_sales.csv`**: Generated via `python-eda/step5_monthly_trends.py`, grouping orders by standardized `month_start` (`YYYY-MM-01`) dates.
+- **`clean_state_summary.csv`**: Delivers regional metrics and transit lead times across 27 Brazilian states.
+- **`clean_top_products.csv`**: Captures top 20 revenue-driving product SKUs.
+
+### 2. Core Dynamic DAX Measures
+Four central business measures were implemented to power executive KPI cards and dynamic charts:
+- **`Total Revenue = SUM(clean_monthly_sales[total_revenue])`**: Realized merchandise gross revenue.
+- **`Total Orders = SUM(clean_monthly_sales[total_orders])`**: Overall volume of fulfilled orders.
+- **`Average Order Value = DIVIDE([Total Revenue], [Total Orders], 0)`**: Safe ratio calculation protecting against division-by-zero.
+- **`Avg Delivery Days = AVERAGE(clean_state_summary[avg_delivery_days])`**: Geographic benchmark of fulfillment speed.
+
+> **Why Dynamic DAX Measures?** Unlike static calculated columns that consume fixed disk and RAM storage, dynamic DAX measures calculate in real-time within the active filter context (slicers, date ranges, and category filters) with optimal query speed.
+
+### 3. Visual Verification
+| Power BI Data Model & Tables | Created DAX Measures |
+|:---:|:---:|
+| ![Data Model](powerbi/screenshots/model_view.png) | ![DAX Measures](powerbi/screenshots/dax_measures.png) |
+
+---
+
 ## 🛠️ Day 2 Implementation Log: Database Design & Data Loading
 
 ### 1. Dataset Acquisition
@@ -149,13 +178,21 @@ ecommerce-sql-powerbi-analysis/
 ├── README.md                      # Comprehensive project documentation & daily log
 ├── SQL_EXAMPLES.md                # 29 foundational SQL practice queries (Day 1)
 ├── PYTHON_EXAMPLES.md             # Day 4 Python (pandas) walkthrough & outputs
+├── POWERBI_MODEL.md               # Day 5 Power BI Data Modeling & DAX documentation
 ├── .gitignore                     # Git rules (ignoring raw CSVs, archives, pycache)
-├── python-eda/                    # Day 4 Python scripts and clean CSV outputs
+├── powerbi/                       # Power BI Desktop reports and screenshots
+│   ├── olist_executive_dashboard.pbix # Working Power BI report with imported model & DAX
+│   └── screenshots/               # Visual proof of Data Model and DAX Measures
+│       ├── model_view.png         # Power BI Data pane & Date hierarchy verification
+│       └── dax_measures.png       # Power BI Fields showing all 4 DAX measures
+├── python-eda/                    # Day 4 & 5 Python ETL scripts and clean CSV outputs
 │   ├── requirements.txt           # Python dependencies (pandas)
 │   ├── step1_load.py              # Ingestion & schema inspection
 │   ├── step2_clean_dates.py       # Datetime conversion & SLA audit
 │   ├── step3_merge_groupby.py     # Multi-table merge & state aggregation
 │   ├── step4_top_products.py      # Product revenue mix analysis
+│   ├── step5_monthly_trends.py    # Monthly sales & time-series aggregation
+│   ├── clean_monthly_sales.csv    # Clean monthly dataset for Power BI
 │   ├── clean_state_summary.csv    # Clean regional dataset for Power BI
 │   └── clean_top_products.csv     # Clean top products dataset for Power BI
 └── sql/                           # Day 1–3 PostgreSQL scripts
@@ -168,7 +205,8 @@ ecommerce-sql-powerbi-analysis/
 
 ---
 
-## 🚀 Upcoming Milestone: Day 5 — Power BI Data Modeling & DAX
-- Ingest `clean_state_summary.csv` and `clean_top_products.csv` (or connect to PostgreSQL views).
-- Build Star Schema relationships between Fact and Dimension entities.
-- Write core DAX measures (`Total Revenue`, `Total Orders`, `Average Order Value`, `Late Delivery %`).
+## 🚀 Upcoming Milestone: Day 6 — Power BI Dashboard Design
+- Design single-page Executive Sales & Logistics Dashboard.
+- Layout 4 executive KPI cards across the top (`Total Revenue`, `Total Orders`, `Average Order Value`, `Avg Delivery Days`).
+- Build Monthly Revenue line chart, Regional Revenue map/bar chart, and Top Products Pareto visual.
+- Add interactive Year/Quarter and State slicers.
