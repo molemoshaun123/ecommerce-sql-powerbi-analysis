@@ -2,16 +2,12 @@
 
 An enterprise-grade, end-to-end data analytics portfolio project examining **~100,000 real-world customer orders** from the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on Kaggle. 
 
-This repository documents the entire analytics lifecycle: **SQL syntax foundations**, **relational database architecture (PostgreSQL 18)**, **business exploratory data analysis**, **Python (pandas) ETL & data cleaning**, and **executive KPI dashboards in Power BI**.
+This repository documents the entire 7-day analytics lifecycle: **SQL syntax foundations**, **relational database architecture (PostgreSQL 18)**, **business exploratory data analysis**, **Python (pandas) ETL & visualization**, **Power BI data modeling & DAX**, and **executive commercial storytelling**.
 
-> 💡 **Looking for all SQL practice queries from the Day 1 syntax refresh?**  
-> Browse the dedicated reference file: **[`SQL_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/SQL_EXAMPLES.md)**
-
-> 🐍 **Looking for all Day 4 Python (pandas) scripts and terminal execution outputs?**  
-> Browse the complete walkthrough: **[`PYTHON_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/PYTHON_EXAMPLES.md)**
-
-> 📊 **Looking for the Day 5 Power BI Data Model and DAX formulas?**  
-> Browse the complete modeling guide: **[`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md)**
+> 💡 **Day 1 SQL Syntax Refresh:** [`SQL_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/SQL_EXAMPLES.md)  
+> 🐍 **Day 4 Python (pandas) Pipeline & Outputs:** [`PYTHON_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/PYTHON_EXAMPLES.md)  
+> 📊 **Day 5 Power BI Data Model & DAX:** [`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md)  
+> 🚀 **Days 6 & 7 Executive Dashboard & Commercial Insights:** [`DASHBOARD_INSIGHTS.md`](file:///c:/Users/Test/Desktop/sql/DASHBOARD_INSIGHTS.md)
 
 ---
 
@@ -24,8 +20,21 @@ This repository documents the entire analytics lifecycle: **SQL syntax foundatio
 | **Day 3** | **Exploratory SQL & Window Functions** | ✅ **Completed** | Business analysis queries (`LAG()`, CTEs, window functions) & Power BI views (`vw_monthly_sales`, `vw_state_performance`) |
 | **Day 4** | **Python (pandas) Data Cleaning & Stats** | ✅ **Completed** | 4 modular Python scripts (step1–step4), datetime cleaning, multi-table pandas merges, and clean CSV exports (`clean_state_summary.csv`, `clean_top_products.csv`) — see [`PYTHON_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/PYTHON_EXAMPLES.md) |
 | **Day 5** | **Power BI Data Modeling & DAX** | ✅ **Completed** | Exported `clean_monthly_sales.csv`, imported 3 clean tables into Power BI Desktop (`olist_executive_dashboard.pbix`), verified Date typing, and built 4 core DAX KPI measures — see [`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md) |
-| **Day 6** | **Power BI Dashboard Design** | 🔄 **Next Stage** | Single-page Executive Sales & Logistics Dashboard |
-| **Day 7** | **Executive Presentation & CV Polish** | ⚪ *Planned* | Commercial findings, actionable business storytelling, CV impact metrics |
+| **Day 6** | **Power BI & Python Dashboard Design** | ✅ **Completed** | Built automated visual suite via `step6_dashboard_visuals.py`, generating 4 standalone charts and the combined [`dashboard/olist_executive_dashboard.png`](file:///c:/Users/Test/Desktop/sql/dashboard/olist_executive_dashboard.png) |
+| **Day 7** | **Executive Presentation & CV Polish** | ✅ **Completed** | Authored commercial storytelling, KPI benchmarks, and actionable recommendations in [`DASHBOARD_INSIGHTS.md`](file:///c:/Users/Test/Desktop/sql/DASHBOARD_INSIGHTS.md) |
+
+---
+
+## 🚀 Day 6 & Day 7: Executive Dashboard & Commercial Recommendations
+
+Full dashboard breakdown and individual charts are available in [`DASHBOARD_INSIGHTS.md`](file:///c:/Users/Test/Desktop/sql/DASHBOARD_INSIGHTS.md).
+
+![Olist Executive Dashboard](dashboard/olist_executive_dashboard.png)
+
+### Key Actionable Recommendations
+1. **Expand Regional Fulfillment & Carrier Partnerships (`RJ`, `MG`, `BA`):** Open regional fulfillment hubs or partner with local carriers serving `RJ`, `MG`, and slow-transit markets like `BA` (currently 18.8 days avg) to bring transit times under **12 days** and boost repeat purchases.
+2. **Pre-Position Top-20 SKU Inventory Ahead of Q4:** Stage high-demand SKUs in regional hubs prior to October–November to capture Black Friday surges (`R$ 987.77K` across `7,289` orders in Nov 2017) without delivery delays.
+3. **Tighten Checkout Delivery Estimates:** Anchor customer-facing delivery promises closer to the actual **10.0-day median transit time** rather than over-padded estimates (`11.88` days early buffer) to improve checkout conversion.
 
 ---
 
@@ -175,38 +184,38 @@ SELECT 'order_items', COUNT(*) FROM order_items;
 
 ```text
 ecommerce-sql-powerbi-analysis/
-├── README.md                      # Comprehensive project documentation & daily log
-├── SQL_EXAMPLES.md                # 29 foundational SQL practice queries (Day 1)
-├── PYTHON_EXAMPLES.md             # Day 4 Python (pandas) walkthrough & outputs
-├── POWERBI_MODEL.md               # Day 5 Power BI Data Modeling & DAX documentation
-├── .gitignore                     # Git rules (ignoring raw CSVs, archives, pycache)
-├── powerbi/                       # Power BI Desktop reports and screenshots
+├── README.md                          # Comprehensive project documentation & daily log
+├── SQL_EXAMPLES.md                    # 29 foundational SQL practice queries (Day 1)
+├── PYTHON_EXAMPLES.md                 # Day 4 Python (pandas) walkthrough & outputs
+├── POWERBI_MODEL.md                   # Day 5 Power BI Data Modeling & DAX documentation
+├── DASHBOARD_INSIGHTS.md              # Days 6 & 7 Executive Insights & Recommendations
+├── .gitignore                         # Git rules (ignoring raw CSVs, archives, pycache)
+├── dashboard/                         # Day 6 Executive Dashboard Visuals (300 DPI PNGs)
+│   ├── olist_executive_dashboard.png  # Combined single-page 2x2 executive dashboard
+│   ├── kpi_summary_banner.png         # 4-card KPI summary banner
+│   ├── monthly_revenue_trend.png      # Monthly revenue trend with Black Friday callout
+│   ├── top_states_revenue_delivery.png# Top 10 states revenue & avg delivery days
+│   └── top_products_table.png         # Top 10 revenue-generating SKUs
+├── powerbi/                           # Power BI Desktop reports and screenshots
 │   ├── olist_executive_dashboard.pbix # Working Power BI report with imported model & DAX
-│   └── screenshots/               # Visual proof of Data Model and DAX Measures
-│       ├── model_view.png         # Power BI Data pane & Date hierarchy verification
-│       └── dax_measures.png       # Power BI Fields showing all 4 DAX measures
-├── python-eda/                    # Day 4 & 5 Python ETL scripts and clean CSV outputs
-│   ├── requirements.txt           # Python dependencies (pandas)
-│   ├── step1_load.py              # Ingestion & schema inspection
-│   ├── step2_clean_dates.py       # Datetime conversion & SLA audit
-│   ├── step3_merge_groupby.py     # Multi-table merge & state aggregation
-│   ├── step4_top_products.py      # Product revenue mix analysis
-│   ├── step5_monthly_trends.py    # Monthly sales & time-series aggregation
-│   ├── clean_monthly_sales.csv    # Clean monthly dataset for Power BI
-│   ├── clean_state_summary.csv    # Clean regional dataset for Power BI
-│   └── clean_top_products.csv     # Clean top products dataset for Power BI
-└── sql/                           # Day 1–3 PostgreSQL scripts
-    ├── 01_schema_and_load.sql     # Day 2: DDL schema, \copy ingestion & row verification
-    ├── 02_business_analysis.sql   # Day 3: EDA queries, window functions & Power BI views
-    ├── simple_sql_queries.sql     # Day 1: 12 simple SQL queries
-    ├── joins_and_subqueries.sql   # Day 1: 8 multi-table join queries
-    └── aggregation.sql            # Day 1: 9 aggregation queries
+│   └── screenshots/                   # Visual proof of Data Model and DAX Measures
+│       ├── model_view.png             # Power BI Data pane & Date hierarchy verification
+│       └── dax_measures.png           # Power BI Fields showing all 4 DAX measures
+├── python-eda/                        # Day 4–6 Python scripts and clean CSV outputs
+│   ├── requirements.txt               # Python dependencies (pandas, matplotlib)
+│   ├── step1_load.py                  # Ingestion & schema inspection
+│   ├── step2_clean_dates.py           # Datetime conversion & SLA audit
+│   ├── step3_merge_groupby.py         # Multi-table merge & state aggregation
+│   ├── step4_top_products.py          # Product revenue mix analysis
+│   ├── step5_monthly_trends.py        # Monthly sales & time-series aggregation
+│   ├── step6_dashboard_visuals.py     # Executive chart & dashboard generator
+│   ├── clean_monthly_sales.csv        # Clean monthly dataset for Power BI
+│   ├── clean_state_summary.csv        # Clean regional dataset for Power BI
+│   └── clean_top_products.csv         # Clean top products dataset for Power BI
+└── sql/                               # Day 1–3 PostgreSQL scripts
+    ├── 01_schema_and_load.sql         # Day 2: DDL schema, \copy ingestion & row verification
+    ├── 02_business_analysis.sql       # Day 3: EDA queries, window functions & Power BI views
+    ├── simple_sql_queries.sql         # Day 1: 12 simple SQL queries
+    ├── joins_and_subqueries.sql       # Day 1: 8 multi-table join queries
+    └── aggregation.sql                # Day 1: 9 aggregation queries
 ```
-
----
-
-## 🚀 Upcoming Milestone: Day 6 — Power BI Dashboard Design
-- Design single-page Executive Sales & Logistics Dashboard.
-- Layout 4 executive KPI cards across the top (`Total Revenue`, `Total Orders`, `Average Order Value`, `Avg Delivery Days`).
-- Build Monthly Revenue line chart, Regional Revenue map/bar chart, and Top Products Pareto visual.
-- Add interactive Year/Quarter and State slicers.
