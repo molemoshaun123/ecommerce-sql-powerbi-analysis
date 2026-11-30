@@ -9,7 +9,15 @@ from matplotlib.ticker import FuncFormatter
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 DASHBOARD_DIR = os.path.join(REPO_ROOT, "dashboard")
+SCREENSHOTS_DIR = os.path.join(REPO_ROOT, "screenshots")
 os.makedirs(DASHBOARD_DIR, exist_ok=True)
+os.makedirs(SCREENSHOTS_DIR, exist_ok=True)
+
+
+def save_chart(fig, filename, facecolor="white"):
+    """Save figure to both dashboard/ and screenshots/ directories."""
+    for folder in (DASHBOARD_DIR, SCREENSHOTS_DIR):
+        fig.savefig(os.path.join(folder, filename), dpi=300, bbox_inches="tight", facecolor=facecolor)
 
 # Load clean summary datasets
 monthly = pd.read_csv(os.path.join(SCRIPT_DIR, "clean_monthly_sales.csv"))
@@ -178,25 +186,25 @@ def plot_top_products(ax):
 # 1. Save KPI Summary Banner
 fig, ax = plt.subplots(figsize=(14, 2.3), facecolor=LIGHT_BG)
 draw_kpi_cards(ax)
-fig.savefig(os.path.join(DASHBOARD_DIR, "kpi_summary_banner.png"), dpi=300, bbox_inches="tight", facecolor=LIGHT_BG)
+save_chart(fig, "kpi_summary_banner.png", facecolor=LIGHT_BG)
 plt.close(fig)
 
 # 2. Save Monthly Revenue Trend
 fig, ax = plt.subplots(figsize=(11, 5.2), facecolor="white")
 plot_monthly_trend(ax)
-fig.savefig(os.path.join(DASHBOARD_DIR, "monthly_revenue_trend.png"), dpi=300, bbox_inches="tight", facecolor="white")
+save_chart(fig, "monthly_revenue_trend.png", facecolor="white")
 plt.close(fig)
 
 # 3. Save Top States Revenue & Delivery
 fig, ax = plt.subplots(figsize=(11, 5.5), facecolor="white")
 plot_top_states(ax)
-fig.savefig(os.path.join(DASHBOARD_DIR, "top_states_revenue_delivery.png"), dpi=300, bbox_inches="tight", facecolor="white")
+save_chart(fig, "top_states_revenue_delivery.png", facecolor="white")
 plt.close(fig)
 
 # 4. Save Top Products Table/Bar Chart
 fig, ax = plt.subplots(figsize=(11, 5.5), facecolor="white")
 plot_top_products(ax)
-fig.savefig(os.path.join(DASHBOARD_DIR, "top_products_table.png"), dpi=300, bbox_inches="tight", facecolor="white")
+save_chart(fig, "top_products_table.png", facecolor="white")
 plt.close(fig)
 
 # 5. Save Single-Page Combined Executive Dashboard
@@ -256,6 +264,7 @@ for heading, body in takeaways:
     y_pos -= 0.195
 
 fig.savefig(os.path.join(DASHBOARD_DIR, "olist_executive_dashboard.png"), dpi=300, facecolor=LIGHT_BG)
+fig.savefig(os.path.join(SCREENSHOTS_DIR, "olist_executive_dashboard.png"), dpi=300, facecolor=LIGHT_BG)
 plt.close(fig)
 
-print("Generated all 5 executive dashboard PNGs in dashboard/ successfully!")
+print("Generated all 5 executive dashboard PNGs in dashboard/ and screenshots/ successfully!")

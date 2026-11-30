@@ -9,6 +9,8 @@ This repository documents the entire 7-day analytics lifecycle: **SQL syntax fou
 > 📊 **Day 5 Power BI Data Model & DAX:** [`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md)  
 > 🚀 **Days 6 & 7 Executive Dashboard & Commercial Insights:** [`DASHBOARD_INSIGHTS.md`](file:///c:/Users/Test/Desktop/sql/DASHBOARD_INSIGHTS.md)
 
+![Olist Executive Dashboard](screenshots/olist_executive_dashboard.png)
+
 ---
 
 ## 📈 Roadmap & Milestone Progress
@@ -29,12 +31,22 @@ This repository documents the entire 7-day analytics lifecycle: **SQL syntax fou
 
 Full dashboard breakdown and individual charts are available in [`DASHBOARD_INSIGHTS.md`](file:///c:/Users/Test/Desktop/sql/DASHBOARD_INSIGHTS.md).
 
-![Olist Executive Dashboard](dashboard/olist_executive_dashboard.png)
-
 ### Key Actionable Recommendations
 1. **Expand Regional Fulfillment & Carrier Partnerships (`RJ`, `MG`, `BA`):** Open regional fulfillment hubs or partner with local carriers serving `RJ`, `MG`, and slow-transit markets like `BA` (currently 18.8 days avg) to bring transit times under **12 days** and boost repeat purchases.
 2. **Pre-Position Top-20 SKU Inventory Ahead of Q4:** Stage high-demand SKUs in regional hubs prior to October–November to capture Black Friday surges (`R$ 987.77K` across `7,289` orders in Nov 2017) without delivery delays.
 3. **Tighten Checkout Delivery Estimates:** Anchor customer-facing delivery promises closer to the actual **10.0-day median transit time** rather than over-padded estimates (`11.88` days early buffer) to improve checkout conversion.
+
+### Visual Proof & Chart Breakdowns
+
+| Monthly Realized Revenue Trend | Top 10 States by Revenue & Delivery Speed |
+|:---:|:---:|
+| ![Monthly Revenue Trend](screenshots/monthly_revenue_trend.png) | ![Top States Revenue & Delivery](screenshots/top_states_revenue_delivery.png) |
+
+| Top 10 Revenue-Generating Products | Power BI Data Model & DAX Measures |
+|:---:|:---:|
+| ![Top Products Table](screenshots/top_products_table.png) | ![Power BI Model](screenshots/model_view.png) |
+
+![DAX Measures](screenshots/dax_measures.png)
 
 ---
 
@@ -190,6 +202,14 @@ ecommerce-sql-powerbi-analysis/
 ├── POWERBI_MODEL.md                   # Day 5 Power BI Data Modeling & DAX documentation
 ├── DASHBOARD_INSIGHTS.md              # Days 6 & 7 Executive Insights & Recommendations
 ├── .gitignore                         # Git rules (ignoring raw CSVs, archives, pycache)
+├── screenshots/                       # Unified visual proof gallery (Power BI & Dashboard PNGs)
+│   ├── olist_executive_dashboard.png  # Combined single-page 2x2 executive dashboard
+│   ├── kpi_summary_banner.png         # 4-card KPI summary banner
+│   ├── monthly_revenue_trend.png      # Monthly revenue trend with Black Friday callout
+│   ├── top_states_revenue_delivery.png# Top 10 states revenue & avg delivery days
+│   ├── top_products_table.png         # Top 10 revenue-generating SKUs
+│   ├── model_view.png                 # Power BI Data pane & Date hierarchy verification
+│   └── dax_measures.png               # Power BI Fields showing all 4 DAX measures
 ├── dashboard/                         # Day 6 Executive Dashboard Visuals (300 DPI PNGs)
 │   ├── olist_executive_dashboard.png  # Combined single-page 2x2 executive dashboard
 │   ├── kpi_summary_banner.png         # 4-card KPI summary banner
