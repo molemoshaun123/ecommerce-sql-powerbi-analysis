@@ -4,10 +4,10 @@ An enterprise-grade, end-to-end data analytics portfolio project examining **~10
 
 This repository documents the entire 7-day analytics lifecycle: **SQL syntax foundations**, **relational database architecture (PostgreSQL 18)**, **business exploratory data analysis**, **Python (pandas) ETL & visualization**, **Power BI data modeling & DAX**, and **executive commercial storytelling**.
 
-> 💡 **Day 1 SQL Syntax Refresh:** [`SQL_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/SQL_EXAMPLES.md)  
-> 🐍 **Day 4 Python (pandas) Pipeline & Outputs:** [`PYTHON_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/PYTHON_EXAMPLES.md)  
-> 📊 **Day 5 Power BI Data Model & DAX:** [`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md)  
-> 🚀 **Days 6 & 7 Executive Dashboard & Commercial Insights:** [`DASHBOARD_INSIGHTS.md`](file:///c:/Users/Test/Desktop/sql/DASHBOARD_INSIGHTS.md)
+> 💡 **Day 1 SQL Syntax Refresh:** [`SQL_EXAMPLES.md`](SQL_EXAMPLES.md)  
+> 🐍 **Day 4 Python (pandas) Pipeline & Outputs:** [`PYTHON_EXAMPLES.md`](PYTHON_EXAMPLES.md)  
+> 📊 **Day 5 Power BI Data Model & DAX:** [`POWERBI_MODEL.md`](POWERBI_MODEL.md)  
+> 🚀 **Days 6 & 7 Executive Dashboard & Commercial Insights:** [`DASHBOARD_INSIGHTS.md`](DASHBOARD_INSIGHTS.md)
 
 ![Olist Executive Dashboard](screenshots/olist_executive_dashboard.png)
 
@@ -20,16 +20,16 @@ This repository documents the entire 7-day analytics lifecycle: **SQL syntax fou
 | **Day 1** | **SQL Syntax Refresh** | ✅ **Completed** | Mastered 29 queries across Simple Queries, Joins, and Aggregations on pgexercises.com |
 | **Day 2** | **Database Design & Data Loading** | ✅ **Completed** | PostgreSQL 18 database setup, relational schema, `psql \copy` bulk ingestion, 311,532 rows verified |
 | **Day 3** | **Exploratory SQL & Window Functions** | ✅ **Completed** | Business analysis queries (`LAG()`, CTEs, window functions) & Power BI views (`vw_monthly_sales`, `vw_state_performance`) |
-| **Day 4** | **Python (pandas) Data Cleaning & Stats** | ✅ **Completed** | 4 modular Python scripts (step1–step4), datetime cleaning, multi-table pandas merges, and clean CSV exports (`clean_state_summary.csv`, `clean_top_products.csv`) — see [`PYTHON_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/PYTHON_EXAMPLES.md) |
-| **Day 5** | **Power BI Data Modeling & DAX** | ✅ **Completed** | Exported `clean_monthly_sales.csv`, imported 3 clean tables into Power BI Desktop (`olist_executive_dashboard.pbix`), verified Date typing, and built 4 core DAX KPI measures — see [`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md) |
-| **Day 6** | **Power BI & Python Dashboard Design** | ✅ **Completed** | Built automated visual suite via `step6_dashboard_visuals.py`, generating 4 standalone charts and the combined [`dashboard/olist_executive_dashboard.png`](file:///c:/Users/Test/Desktop/sql/dashboard/olist_executive_dashboard.png) |
-| **Day 7** | **Executive Presentation & CV Polish** | ✅ **Completed** | Authored commercial storytelling, KPI benchmarks, and actionable recommendations in [`DASHBOARD_INSIGHTS.md`](file:///c:/Users/Test/Desktop/sql/DASHBOARD_INSIGHTS.md) |
+| **Day 4** | **Python (pandas) Data Cleaning & Stats** | ✅ **Completed** | 4 modular Python scripts (step1–step4), datetime cleaning, multi-table pandas merges, and clean CSV exports (`clean_state_summary.csv`, `clean_top_products.csv`) — see [`PYTHON_EXAMPLES.md`](PYTHON_EXAMPLES.md) |
+| **Day 5** | **Power BI Data Modeling & DAX** | ✅ **Completed** | Exported `clean_monthly_sales.csv`, imported 3 clean tables into Power BI Desktop (`olist_executive_dashboard.pbix`), verified Date typing, and built 4 core DAX KPI measures — see [`POWERBI_MODEL.md`](POWERBI_MODEL.md) |
+| **Day 6** | **Power BI & Python Dashboard Design** | ✅ **Completed** | Built automated visual suite via `step6_dashboard_visuals.py`, generating 4 standalone charts and the combined [`dashboard/olist_executive_dashboard.png`](dashboard/olist_executive_dashboard.png) |
+| **Day 7** | **Executive Presentation & CV Polish** | ✅ **Completed** | Authored commercial storytelling, KPI benchmarks, and actionable recommendations in [`DASHBOARD_INSIGHTS.md`](DASHBOARD_INSIGHTS.md) |
 
 ---
 
 ## 🚀 Day 6 & Day 7: Executive Dashboard & Commercial Recommendations
 
-Full dashboard breakdown and individual charts are available in [`DASHBOARD_INSIGHTS.md`](file:///c:/Users/Test/Desktop/sql/DASHBOARD_INSIGHTS.md).
+Full dashboard breakdown and individual charts are available in [`DASHBOARD_INSIGHTS.md`](DASHBOARD_INSIGHTS.md).
 
 ### Key Actionable Recommendations
 1. **Expand Regional Fulfillment & Carrier Partnerships (`RJ`, `MG`, `BA`):** Open regional fulfillment hubs or partner with local carriers serving `RJ`, `MG`, and slow-transit markets like `BA` (currently 18.8 days avg) to bring transit times under **12 days** and boost repeat purchases.
@@ -52,7 +52,7 @@ Full dashboard breakdown and individual charts are available in [`DASHBOARD_INSI
 
 ## 🔍 Day 3: Key SQL Business Findings
 
-All analytical queries and database view definitions are documented in [`sql/02_business_analysis.sql`](file:///c:/Users/Test/Desktop/sql/sql/02_business_analysis.sql).
+All analytical queries and database view definitions are documented in [`sql/02_business_analysis.sql`](sql/02_business_analysis.sql).
 
 ### 1. Order Fulfillment Hygiene
 - **97.02% of all orders (96,478 orders)** were successfully delivered to customers.
@@ -88,7 +88,7 @@ Engineered two production-ready PostgreSQL views to serve as direct feeds for do
 
 ## 🐍 Day 4: Key Python (pandas) EDA & Data Quality Findings
 
-All Python scripts, transformed datasets, and terminal outputs are documented in [`python-eda/`](file:///c:/Users/Test/Desktop/sql/python-eda) and [`PYTHON_EXAMPLES.md`](file:///c:/Users/Test/Desktop/sql/PYTHON_EXAMPLES.md).
+All Python scripts, transformed datasets, and terminal outputs are documented in [`python-eda/`](python-eda) and [`PYTHON_EXAMPLES.md`](PYTHON_EXAMPLES.md).
 
 ### 1. Data Hygiene & Integrity Audit
 - Ingested **99,441 raw order records** across 8 schema attributes.
@@ -103,22 +103,22 @@ All Python scripts, transformed datasets, and terminal outputs are documented in
 - Joined orders, order items, and customer geolocation tables into a 110,197-row denormalized dataset.
 - **Speed & Volume Leader:** **São Paulo (SP)** leads national revenue at **R$ 5,067,633.16** across 40,501 orders, benefiting from the fastest fulfillment network in Brazil (**8.3 days avg delivery**).
 - **Logistics Lag:** In contrast, high-potential regions like **Bahia (BA)** average **18.8 days** for delivery, signaling regional courier bottlenecks.
-- Exported clean regional aggregations to [`python-eda/clean_state_summary.csv`](file:///c:/Users/Test/Desktop/sql/python-eda/clean_state_summary.csv) for Power BI visualization.
+- Exported clean regional aggregations to [`python-eda/clean_state_summary.csv`](python-eda/clean_state_summary.csv) for Power BI visualization.
 
 ### 4. Product Revenue Concentration & Pricing Mix
 - Aggregated delivered order items by SKU to evaluate volume vs. margin dynamics:
   - **High-Ticket / Low-Volume:** Product `d6160fb7873f184099d9bc95e30376af` generated **R$ 45,949.35** across only **33 orders** with an average unit price of **R$ 1,392.40**.
   - **Low-Ticket / High-Volume:** Product `99a4788cb24856965c36a24e339b6058` generated **R$ 42,049.66** across **477 orders** with an average unit price of **R$ 88.15**.
-- Exported the top 20 revenue-generating SKUs to [`python-eda/clean_top_products.csv`](file:///c:/Users/Test/Desktop/sql/python-eda/clean_top_products.csv).
+- Exported the top 20 revenue-generating SKUs to [`python-eda/clean_top_products.csv`](python-eda/clean_top_products.csv).
 
 ---
 
 ## 📈 Day 5: Power BI Data Modeling & DAX Summary
 
-All data model configurations, measures, and visual verifications are fully detailed in [`POWERBI_MODEL.md`](file:///c:/Users/Test/Desktop/sql/POWERBI_MODEL.md).
+All data model configurations, measures, and visual verifications are fully detailed in [`POWERBI_MODEL.md`](POWERBI_MODEL.md).
 
 ### 1. Python to Power BI Pipeline
-The outputs prepared in Python directly feed into **Power BI Desktop** ([`powerbi/olist_executive_dashboard.pbix`](file:///c:/Users/Test/Desktop/sql/powerbi/olist_executive_dashboard.pbix)):
+The outputs prepared in Python directly feed into **Power BI Desktop** ([`powerbi/olist_executive_dashboard.pbix`](powerbi/olist_executive_dashboard.pbix)):
 - **`clean_monthly_sales.csv`**: Generated via `python-eda/step5_monthly_trends.py`, grouping orders by standardized `month_start` (`YYYY-MM-01`) dates.
 - **`clean_state_summary.csv`**: Delivers regional metrics and transit lead times across 27 Brazilian states.
 - **`clean_top_products.csv`**: Captures top 20 revenue-driving product SKUs.
@@ -157,7 +157,7 @@ Designed and implemented 3 normalized relational tables enforcing referential in
 - **`orders`**: Primary key `order_id`, foreign key `customer_id` referencing `customers(customer_id)`, capturing lifecycle timestamps (purchase, approval, carrier delivery, customer delivery, estimated delivery).
 - **`order_items`**: Composite primary key `(order_id, order_item_id)`, foreign key `order_id` referencing `orders(order_id)`, recording product IDs, seller IDs, shipping limits, item prices, and freight values.
 
-*Schema definition script:* [`sql/01_schema_and_load.sql`](file:///c:/Users/Test/Desktop/sql/sql/01_schema_and_load.sql)
+*Schema definition script:* [`sql/01_schema_and_load.sql`](sql/01_schema_and_load.sql)
 
 ### 4. Technical Challenge & Solution: Resolving Windows File Permissions
 - **Issue**: Attempting server-side `COPY` within pgAdmin triggered Windows file permission errors:

@@ -2,7 +2,7 @@
 
 This document presents the visual executive dashboard, key commercial findings, and strategic business recommendations from the **Olist Brazilian E-Commerce** analysis across **96,478 delivered orders** (`R$ 13.22M` realized merchandise revenue).
 
-All visuals are stored in [`screenshots/`](file:///c:/Users/Test/Desktop/sql/screenshots) and generated automatically from clean datasets using [`python-eda/step6_dashboard_visuals.py`](file:///c:/Users/Test/Desktop/sql/python-eda/step6_dashboard_visuals.py).
+All visuals are stored in [`screenshots/`](screenshots) and generated automatically from clean datasets using [`python-eda/step6_dashboard_visuals.py`](python-eda/step6_dashboard_visuals.py).
 
 ---
 

@@ -2,7 +2,7 @@
 
 This document provides a comprehensive walkthrough of the **Day 5 Power BI Data Modeling & DAX** pipeline built for the End-to-End E-Commerce Sales & Customer Retention Analysis project.
 
-The working Power BI report file is stored at [`powerbi/olist_executive_dashboard.pbix`](file:///c:/Users/Test/Desktop/sql/powerbi/olist_executive_dashboard.pbix).
+The working Power BI report file is stored at [`powerbi/olist_executive_dashboard.pbix`](powerbi/olist_executive_dashboard.pbix).
 
 ---
 
@@ -72,7 +72,7 @@ print("\nSaved clean_monthly_sales.csv successfully!")
 
 ## Step 2: Power BI Data Model Configuration
 
-Three clean, pre-aggregated analytical tables were imported into **Power BI Desktop** ([`powerbi/olist_executive_dashboard.pbix`](file:///c:/Users/Test/Desktop/sql/powerbi/olist_executive_dashboard.pbix)):
+Three clean, pre-aggregated analytical tables were imported into **Power BI Desktop** ([`powerbi/olist_executive_dashboard.pbix`](powerbi/olist_executive_dashboard.pbix)):
 
 | Table Name | Source File | Records | Primary Granularity | Purpose |
 |:---|:---|:---:|:---|:---|

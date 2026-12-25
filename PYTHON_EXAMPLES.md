@@ -2,7 +2,7 @@
 
 This document compiles the complete Day 4 exploratory data analysis (EDA) pipeline, code walkthrough, and verified execution outputs using `pandas` on the Brazilian E-Commerce dataset (Olist).
 
-All scripts live in [`python-eda/`](file:///c:/Users/Test/Desktop/sql/python-eda) alongside clean, Power BI-ready exported CSVs.
+All scripts live in [`python-eda/`](python-eda) alongside clean, Power BI-ready exported CSVs.
 
 ---
 
@@ -190,7 +190,7 @@ customer_state  total_revenue  total_orders  avg_delivery_days
 
 Saved clean_state_summary.csv successfully!
 ```
-> **Output Artifact:** Clean summary exported to [`python-eda/clean_state_summary.csv`](file:///c:/Users/Test/Desktop/sql/python-eda/clean_state_summary.csv) for direct ingestion into Power BI.
+> **Output Artifact:** Clean summary exported to [`python-eda/clean_state_summary.csv`](python-eda/clean_state_summary.csv) for direct ingestion into Power BI.
 
 ---
 
@@ -243,4 +243,4 @@ d1c427060a0f73f6b889a5c7c61f2ac4       45620.56            332          137.41
 
 Saved clean_top_products.csv successfully!
 ```
-> **Output Artifact:** Clean summary exported to [`python-eda/clean_top_products.csv`](file:///c:/Users/Test/Desktop/sql/python-eda/clean_top_products.csv) detailing top 20 revenue-generating SKUs for Power BI visual cards and Pareto analysis.
+> **Output Artifact:** Clean summary exported to [`python-eda/clean_top_products.csv`](python-eda/clean_top_products.csv) detailing top 20 revenue-generating SKUs for Power BI visual cards and Pareto analysis.
